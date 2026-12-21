@@ -9,7 +9,10 @@ DevFlow is a full-stack project management application built using the MERN stac
 - Password hashing using bcrypt.
 - Create, update and delete projects.
 - Create, update and delete tasks.
-- Assign tasks to users.
+- Assign tasks to project members.
+- Team-based project collaboration with Owner, Admin and Member roles.
+- Add and remove project members by registered email.
+- Role-based access control for projects, tasks and comments.
 - Set task priorities and due dates.
 - Update task statuses.
 - Filter tasks by status.
@@ -121,7 +124,7 @@ Health check:
 
 `http://localhost:5000/api/health`
 
-### Step 3: Frontend Setup
+Run backend authorization unit tests (from the `server` directory):\n\n```bash\nnpm test\n```\n\n### Step 3: Frontend Setup
 
 Open another terminal in the project folder:
 
@@ -196,17 +199,28 @@ Main functionality includes:
 - Status updates
 - Comments
 
-## Future Improvements
+## Current Team Permission Rules
 
-- Role-based access control.
-- Improved project authorization.
-- Automated testing.
-- Enhanced security.
-- Deployment to cloud hosting.
+| Action | Owner | Admin | Member |
+|---|---|---|---|
+| View project and tasks | Yes | Yes | Yes |
+| Add or remove regular members | Yes | Yes | No |
+| Change member roles | Yes | No | No |
+| Create or delete tasks | Yes | Yes | No |
+| Edit task details and assignments | Yes | Yes | No |
+| Update task status | Yes | Yes | Yes |
+| Add task comments | Yes | Yes | Yes |
+| Delete project | Owner only | No | No |
+
+Existing projects continue to recognize their original owner through the `Project.owner` field. No manual migration is required for existing project records. Newly created projects also receive an Owner membership record.
+
+## Testing
+
+Run the backend role authorization unit tests from the `server` directory with `npm test`. Also run the application locally and verify project creation, member management, task permissions and existing login flows before deployment.
 
 ## Security Notes
 
-This project is an educational starter application. Authorization is simplified, JWT tokens are stored in localStorage, and automated tests and complete role-based project permissions are not included.
+This project is an educational application. JWT tokens are stored in localStorage. Use a strong private JWT secret and HTTPS in production; review security and run full integration tests before deployment.
 
 Do not upload `.env` files, passwords, database credentials or JWT secrets to GitHub.
 
