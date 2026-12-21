@@ -1,30 +1,221 @@
-# DevFlow MERN starter
-Requirements: Node.js 18+, MongoDB local or Atlas, VS Code.
+# DevFlow – MERN Stack Project Management Application
 
-## Backend
-Terminal 1:
+DevFlow is a full-stack project management application built using the MERN stack. It helps users manage projects, organize tasks, assign team members, track progress, and communicate through comments.
+
+## Features
+
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Create, update and delete projects.
+- Create, update and delete tasks.
+- Assign tasks to users.
+- Set task priorities and due dates.
+- Update task statuses.
+- Filter tasks by status.
+- Dashboard with project and task statistics.
+- Add comments to tasks.
+
+## Technologies Used
+
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- Axios
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- REST APIs
+- JWT Authentication
+- bcrypt
+
+### Database
+- MongoDB
+- Mongoose
+
+### Development Tools
+- Visual Studio Code
+- Git and GitHub
+- Code0 AI Coding Assistant
+
+## Application Architecture
+
+DevFlow follows a client-server architecture using the MERN stack.
+
+1. **React Frontend:** Provides the user interface and handles user interactions.
+2. **Axios:** Sends HTTP requests from the frontend to the backend.
+3. **Express.js Backend:** Handles API requests and application logic.
+4. **JWT Middleware:** Handles authentication.
+5. **Mongoose:** Connects the backend with MongoDB.
+6. **MongoDB:** Stores users, projects, tasks and comments.
+
+### Architecture Flow
+
+React Frontend → Axios → Express REST API → JWT Middleware → Mongoose → MongoDB
+
+## Project Structure
+
+```text
+DevFlow/
+├── client/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── .env.example
+│
+├── server/
+│   ├── src/
+│   ├── package.json
+│   └── .env.example
+│
+├── CODE0_GUIDE.md
+├── INTERVIEW_GUIDE.md
+├── README.md
+└── .gitignore
+```
+
+## Requirements
+
+- Node.js 18 or above
+- MongoDB local installation or MongoDB Atlas account
+- Visual Studio Code
+- Git
+
+## Installation and Setup
+
+### Step 1: Clone Repository
+
+```bash
+git clone https://github.com/misbakhan72149-stack/DevFlow_MERN_Ready_to_Run.git
+```
+
+```bash
+cd DevFlow_MERN_Ready_to_Run
+```
+
+### Step 2: Backend Setup
+
+Open a terminal:
+
 ```bash
 cd server
 npm install
 ```
-Copy `.env.example` to `.env`, set MongoDB URI and a long JWT secret, then:
+
+Copy `.env.example` to `.env` and configure your MongoDB connection string and JWT secret using the variable names provided in the example file.
+
+Start backend:
+
 ```bash
 npm run dev
 ```
-Health check: http://localhost:5000/api/health
 
-## Frontend
-Terminal 2:
+Backend runs at:
+
+`http://localhost:5000`
+
+Health check:
+
+`http://localhost:5000/api/health`
+
+### Step 3: Frontend Setup
+
+Open another terminal in the project folder:
+
 ```bash
 cd client
 npm install
 ```
-Copy `.env.example` to `.env`, then:
+
+Copy `.env.example` to `.env` and configure the frontend environment variables.
+
+Start frontend:
+
 ```bash
 npm run dev
 ```
-Open http://localhost:5173. Register, create a project, add tasks, assign users, update statuses and add comments.
 
-Features: JWT authentication, bcrypt password hashing, project CRUD, task CRUD, assignment, priority, due dates, status filters, dashboard statistics and comments.
+Open:
 
-Educational starter only: authorization is simplified, JWT uses localStorage, and automated tests/role-based project permissions are not included. Do not commit `.env`.
+`http://localhost:5173`
+
+## How to Use
+
+1. Register a new account.
+2. Log in to the application.
+3. Create a new project.
+4. Add tasks to your project.
+5. Assign tasks to users.
+6. Set priorities and due dates.
+7. Update task statuses.
+8. Add comments and track progress.
+
+## Screenshots and Demonstration
+
+Add actual screenshots of your running application here.
+
+Suggested screenshots:
+- Login and Registration Page
+- Main Dashboard
+- Project Management Page
+- Task Management Page
+- Task Details and Comments
+
+A short screen-recorded demonstration can also be added to showcase the application's functionality.
+
+## AI Development Experience
+
+Code0 AI Coding Assistant was used as a development support tool during the development of DevFlow.
+
+AI assistance included:
+
+1. **Frontend Development:** Assistance with React frontend code development.
+2. **Backend Development:** Assistance with Node.js and Express backend code.
+3. **API Implementation:** Assistance with implementing and connecting frontend and backend APIs.
+4. **Debugging:** Assistance in identifying and resolving frontend and backend errors.
+5. **Code Improvement:** Assistance in fixing coding errors and improving existing code.
+
+AI-generated suggestions were reviewed and tested during development. The developer remains responsible for the final implementation and verification.
+
+## Testing
+
+The application was successfully run locally during development.
+
+Main functionality includes:
+- User authentication
+- Project management
+- Task management
+- Task assignment
+- Status updates
+- Comments
+
+## Future Improvements
+
+- Role-based access control.
+- Improved project authorization.
+- Automated testing.
+- Enhanced security.
+- Deployment to cloud hosting.
+
+## Security Notes
+
+This project is an educational starter application. Authorization is simplified, JWT tokens are stored in localStorage, and automated tests and complete role-based project permissions are not included.
+
+Do not upload `.env` files, passwords, database credentials or JWT secrets to GitHub.
+
+## Developer
+
+**Project Name:** DevFlow  
+**Technology:** MERN Stack  
+**AI Development Assistant:** Code0
+
+## GitHub Repository
+
+https://github.com/misbakhan72149-stack/DevFlow_MERN_Ready_to_Run
+
+---
+
+*Developed as a MERN Stack project with AI-assisted development support.*
