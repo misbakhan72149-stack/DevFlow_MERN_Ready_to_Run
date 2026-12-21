@@ -1,25 +1,63 @@
-# DevFlow – MERN Stack Project Management Application
+# DevFlow – MERN Stack Project Management & QA Testing Platform
 
-DevFlow is a full-stack project management application built using the MERN stack. It helps users manage projects, organize tasks, assign team members, track progress, and communicate through comments.
+DevFlow is a full-stack project management and quality assurance platform built using the MERN stack. It helps teams organize projects, manage tasks, collaborate with team members, track development progress, and perform software testing from a centralized application.
 
-## Features
+The platform provides role-based project access for Owners, Admins, Developers, and Testers. It also includes a Testing Center for managing test cases, recording test executions, reporting bugs, and tracking testing progress.
 
+## 1. Key Features
+
+### User Authentication
 - User registration and login.
 - JWT-based authentication.
 - Password hashing using bcrypt.
-- Create, update and delete projects.
-- Create, update and delete tasks.
-- Assign tasks to project members.
-- Team-based project collaboration with Owner, Admin and Member roles.
-- Add and remove project members by registered email.
-- Role-based access control for projects, tasks and comments.
+- Protected routes and authenticated API requests.
+
+### Project Management
+- Create, view, update, and delete projects.
+- Organize project tasks.
+- Track project progress.
+- Manage project team members.
+
+### Team Management and Role-Based Access
+
+DevFlow supports four project-level roles:
+
+| Role | Responsibilities |
+|---|---|
+| Owner | Full project control, team management, role management, and project administration. |
+| Admin | Manage project activities, team members, and tasks according to permissions. |
+| Developer | Work on assigned development tasks and update task progress. |
+| Tester | Access testing functionality, manage test cases, execute tests, and report bugs. |
+
+Role-based authorization is implemented on the backend to protect project resources and restrict unauthorized operations.
+
+### Task Management
+- Create and manage tasks.
+- Assign tasks to team members.
 - Set task priorities and due dates.
 - Update task statuses.
-- Filter tasks by status.
-- Dashboard with project and task statistics.
+- Track task progress.
 - Add comments to tasks.
 
-## Technologies Used
+### Testing Center – Quality Assurance
+
+The Testing Center provides dedicated functionality for software testing.
+
+- Create and manage test cases.
+- Define test scenarios and expected results.
+- Execute test cases.
+- Record Pass, Fail, and Blocked test results.
+- Maintain test execution history.
+- Report bugs discovered during testing.
+- Track and update bug statuses.
+- Support retesting and quality tracking.
+
+### Dashboard
+- View project and task statistics.
+- Track project activities.
+- Monitor development progress.
+
+## 2. Technologies Used
 
 ### Frontend
 - React.js
@@ -32,7 +70,7 @@ DevFlow is a full-stack project management application built using the MERN stac
 - Node.js
 - Express.js
 - REST APIs
-- JWT Authentication
+- JSON Web Token (JWT)
 - bcrypt
 
 ### Database
@@ -43,34 +81,64 @@ DevFlow is a full-stack project management application built using the MERN stac
 - Visual Studio Code
 - Git and GitHub
 - Code0 AI Coding Assistant
+- MongoDB Compass
 
-## Application Architecture
+## 3. Application Architecture
 
-DevFlow follows a client-server architecture using the MERN stack.
+DevFlow follows a client-server architecture based on the MERN stack.
 
-1. **React Frontend:** Provides the user interface and handles user interactions.
-2. **Axios:** Sends HTTP requests from the frontend to the backend.
+### Architecture Components
+
+1. **React Frontend:** Provides the user interface for project management, team collaboration, task management, and testing.
+2. **Axios:** Connects the frontend with backend REST APIs.
 3. **Express.js Backend:** Handles API requests and application logic.
-4. **JWT Middleware:** Handles authentication.
-5. **Mongoose:** Connects the backend with MongoDB.
-6. **MongoDB:** Stores users, projects, tasks and comments.
+4. **JWT Authentication Middleware:** Verifies user authentication.
+5. **Role-Based Authorization:** Checks project membership and permissions before allowing protected operations.
+6. **Mongoose:** Provides database connectivity and data modeling.
+7. **MongoDB:** Stores application data such as users, projects, tasks, memberships, test cases, and related records.
 
 ### Architecture Flow
 
-React Frontend → Axios → Express REST API → JWT Middleware → Mongoose → MongoDB
+```text
+User
+  |
+  v
+React Frontend
+  |
+  v
+Axios HTTP Requests
+  |
+  v
+Express.js REST API
+  |
+  v
+JWT Authentication
+  |
+  v
+Project Role Authorization
+  |
+  v
+Mongoose
+  |
+  v
+MongoDB Database
+```
 
-## Project Structure
+## 4. Project Structure
 
 ```text
-DevFlow/
+DevFlow_MERN_Ready_to_Run/
+│
 ├── client/
-│   ├── src/
 │   ├── public/
+│   ├── src/
 │   ├── package.json
 │   └── .env.example
 │
 ├── server/
-│   ├── src/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
 │   ├── package.json
 │   └── .env.example
 │
@@ -80,22 +148,23 @@ DevFlow/
 └── .gitignore
 ```
 
-## Requirements
+## 5. Requirements
+
+Before running the application, install:
 
 - Node.js 18 or above
+- npm
 - MongoDB local installation or MongoDB Atlas account
 - Visual Studio Code
 - Git
 
-## Installation and Setup
+## 6. Installation and Setup
 
-### Step 1: Clone Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/misbakhan72149-stack/DevFlow_MERN_Ready_to_Run.git
-```
 
-```bash
 cd DevFlow_MERN_Ready_to_Run
 ```
 
@@ -108,132 +177,159 @@ cd server
 npm install
 ```
 
-Copy `.env.example` to `.env` and configure your MongoDB connection string and JWT secret using the variable names provided in the example file.
+Create a `.env` file using the provided `.env.example` file.
 
-Start backend:
+Configure the MongoDB connection string and JWT secret using the variable names specified in the example file.
+
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-Backend runs at:
+Backend URL:
 
-`http://localhost:5000`
+```text
+http://localhost:5000
+```
 
-Health check:
+Health Check:
 
-`http://localhost:5000/api/health`
+```text
+http://localhost:5000/api/health
+```
 
-Run backend authorization unit tests (from the `server` directory):\n\n```bash\nnpm test\n```\n\n### Step 3: Frontend Setup
+### Step 3: Frontend Setup
 
-Open another terminal in the project folder:
+Open a second terminal in the project folder:
 
 ```bash
 cd client
 npm install
 ```
 
-Copy `.env.example` to `.env` and configure the frontend environment variables.
+Create the frontend `.env` file using the provided `.env.example` file and configure the variables as specified.
 
-Start frontend:
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Open:
+Open the application:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
 
-## How to Use
+### Step 4: Run Tests and Production Build
 
-1. Register a new account.
-2. Log in to the application.
-3. Create a new project.
-4. Add tasks to your project.
-5. Assign tasks to users.
-6. Set priorities and due dates.
-7. Update task statuses.
-8. Add comments and track progress.
+Backend tests (from the server directory):
 
-## Screenshots and Demonstration
+```bash
+npm test
+```
+
+Frontend production build (from the client directory):
+
+```bash
+npm run build
+```
+
+## 7. How to Use the Application
+
+1. Open the DevFlow application in your browser.
+2. Register a new account or log in.
+3. Create a project.
+4. Manage project team members and assign appropriate roles.
+5. Create tasks and assign them to developers.
+6. Update task priorities, due dates, and statuses.
+7. Use comments to communicate about tasks.
+8. Open the Testing Center to create and manage test cases.
+9. Execute test cases and record Pass, Fail, or Blocked results.
+10. Report bugs and track their status.
+
+## 8. Screenshots
 
 ### Login Page
-![Login Page](Screenshot%202026-12-21%20143136.png)
 
-### Registration Page
-![Registration Page](Screenshot%202026-12-21%20143647.png)
+![DevFlow Login Page](./Screenshot%202026-12-21%20143136.png)
 
-### Dashboard
-![Dashboard](Screenshot%202026-12-21%20144419.png)
+### Registration Management Page
 
-### Project Management Page
-![Projects](Screenshot%202026-12-21%20144745.png)
+![DevFlow Registration Page](./Screenshot%202026-12-21%20150518.png)
 
 ### Task Management Page
-![Tasks](Screenshot%202026-12-21%20150301.png)
 
-## AI Development Experience
+![DevFlow Task Management Page](./Screenshot%202026-12-21%20150301.png)
 
-Code0 AI Coding Assistant was used as a development support tool during the development of DevFlow.
+Additional screenshots of the dashboard, team management, and Testing Center can be added here as the final application screens are verified.
 
-AI assistance included:
+## 9. AI Development Experience – Code0
 
-1. **Frontend Development:** Assistance with React frontend code development.
-2. **Backend Development:** Assistance with Node.js and Express backend code.
-3. **API Implementation:** Assistance with implementing and connecting frontend and backend APIs.
-4. **Debugging:** Assistance in identifying and resolving frontend and backend errors.
-5. **Code Improvement:** Assistance in fixing coding errors and improving existing code.
+Code0, an AI coding assistant available as a Visual Studio Code extension, was used as a development support tool during the development of DevFlow.
 
-AI-generated suggestions were reviewed and tested during development. The developer remains responsible for the final implementation and verification.
+The purpose of using Code0 was to improve development productivity, understand the existing codebase, assist with implementation, and troubleshoot technical issues.
 
-## Testing
+AI-generated suggestions were reviewed and tested during development. The final implementation was validated through local application testing and code review.
 
-The application was successfully run locally during development.
+### Specific Development Tasks Using Code0
 
-Main functionality includes:
-- User authentication
-- Project management
-- Task management
-- Task assignment
-- Status updates
-- Comments
+1. **Repository Analysis:** Used AI assistance to understand the existing MERN project structure, frontend components, backend routes, and application workflow.
 
-## Current Team Permission Rules
+2. **Team-Based Project Access:** Worked on designing project membership and role-based authorization for Owner, Admin, Developer, and Tester roles.
 
-| Action | Owner | Admin | Member |
-|---|---|---|---|
-| View project and tasks | Yes | Yes | Yes |
-| Add or remove regular members | Yes | Yes | No |
-| Change member roles | Yes | No | No |
-| Create or delete tasks | Yes | Yes | No |
-| Edit task details and assignments | Yes | Yes | No |
-| Update task status | Yes | Yes | Yes |
-| Add task comments | Yes | Yes | Yes |
-| Delete project | Owner only | No | No |
+3. **Backend Authorization:** Used AI-assisted development to work on project membership handling, authorization middleware, and protected project operations.
 
-Existing projects continue to recognize their original owner through the `Project.owner` field. No manual migration is required for existing project records. Newly created projects also receive an Owner membership record.
+4. **Testing Center Development:** Worked on test case management, test execution statuses, execution history, and bug reporting functionality.
 
-## Testing
+5. **Debugging and Code Improvement:** Used AI assistance to investigate implementation issues, improve existing code, and support frontend and backend validation.
 
-Run the backend role authorization unit tests from the `server` directory with `npm test`. Also run the application locally and verify project creation, member management, task permissions and existing login flows before deployment.
+AI assistance supported development, but understanding, reviewing, and validating the implementation remain important responsibilities of the developer.
 
-## Security Notes
+## 10. Testing and Validation
 
-This project is an educational application. JWT tokens are stored in localStorage. Use a strong private JWT secret and HTTPS in production; review security and run full integration tests before deployment.
+The following validation activities are part of the project development process:
 
-Do not upload `.env` files, passwords, database credentials or JWT secrets to GitHub.
+- Backend authorization unit tests.
+- Frontend production build.
+- MongoDB connection verification.
+- User authentication and registration testing.
+- Project and task management testing.
+- Team membership and role permission testing.
+- Testing Center workflow testing.
+- Bug reporting and status tracking testing.
 
-## Developer
+Run the backend tests and frontend build using the commands provided in the Installation section.
+
+## 11. Security Considerations
+
+- Protected APIs use JWT authentication.
+- Passwords are hashed using bcrypt.
+- Project-level authorization restricts access to protected resources.
+- Environment variables are used for sensitive configuration.
+- `.env` files and database credentials should never be uploaded to GitHub.
+- For production deployment, use HTTPS and review authentication, authorization, and application security.
+
+## 12. Future Enhancements
+
+- Automated test execution and test reports.
+- Email and in-app notifications.
+- File attachments for bug evidence.
+- Advanced project analytics.
+- GitHub integration for development workflow tracking.
+- Deployment to a cloud hosting platform.
+
+## 13. Developer Information
 
 **Project Name:** DevFlow  
-**Technology:** MERN Stack  
-**AI Development Assistant:** Code0
+**Project Type:** Full-Stack MERN Application  
+**Technology Stack:** MongoDB, Express.js, React.js, Node.js  
+**AI Development Tool:** Code0  
 
-## GitHub Repository
-
+**GitHub Repository:**  
 https://github.com/misbakhan72149-stack/DevFlow_MERN_Ready_to_Run
 
 ---
 
-*Developed as a MERN Stack project with AI-assisted development support.*
+Developed as a full-stack MERN project with AI-assisted development support.
