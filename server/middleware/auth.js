@@ -21,9 +21,9 @@ export async function protect(req, res, next) {
 export async function getProjectRole(projectId, userId) {
   const project = await Project.findById(projectId).select("owner");
   if (!project) return null;
+  if (String(project.owner) === String(userId)) return "Owner";
   const membership = await ProjectMember.findOne({ project: projectId, user: userId }).select("role");
   if (membership) return membership.role;
-  if (String(project.owner) === String(userId)) return "Owner";
   return null;
 }
 
