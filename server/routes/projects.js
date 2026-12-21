@@ -30,12 +30,14 @@ r.post("/", async (q, s, n) => {
   } catch (e) { n(e); }
 });
 
+// All project members, including legacy owners, can view the team.
 r.get("/:id/members", requireProjectAccess(), async (q, s, n) => {
   try {
     const project = await Project.findById(q.params.id).select("owner");
-    const members = await ProjectMember.find({ project: q.params.id }).populate("user", "name email role").sort({ createdAt: 1 });
-    // Show legacy project owner even when the project predates ProjectMember.
-    if (project && !members.some((m) => String(m.user?._id) === String(project.owner))) {
+    if (!project) return s.status(404).json({ message: "Project not found" });
+    const members = await ProjectMember.find({ project: q.params.id })
+      .populate("user", "name email role").sort({ createdAt: 1 });
+    if (!members.some((m) => String(m.user?._id) === String(project.owner))) {
       const owner = await User.findById(project.owner).select("name email role");
       if (owner) members.unshift({ _id: null, project: q.params.id, user: owner, role: "Owner", legacy: true });
     }
@@ -45,9 +47,13 @@ r.get("/:id/members", requireProjectAccess(), async (q, s, n) => {
 
 r.post("/:id/members", requireProjectAccess(), requireProjectRole("Owner", "Admin"), async (q, s, n) => {
   try {
-    const { email, role = "Member" } = q.body;
+    const { email, role = "Developer" } = q.body;
+    const allowedRoles = ["Admin", "Developer", "Tester"];
     if (!email?.trim()) return s.status(400).json({ message: "Member email required" });
-    if (!["Admin", "Member"].includes(role)) return s.status(400).json({ message: "Only Admin or Member can be assigned" });
+    if (!allowedRoles.includes(role)) return s.status(400).json({ message: "Role must be Admin, Developer or Tester" });
+    if (q.projectRole === "Admin" && role === "Admin") {
+      return s.status(403).json({ message: "Only the project owner can assign the Admin role" });
+    }
     const user = await User.findOne({ email: email.toLowerCase().trim() }).select("-password");
     if (!user) return s.status(404).json({ message: "No registered user found with this email" });
     const project = await Project.findById(q.params.id).select("owner");
@@ -66,7 +72,10 @@ r.post("/:id/members", requireProjectAccess(), requireProjectRole("Owner", "Admi
 
 r.patch("/:id/members/:memberId", requireProjectAccess(), requireProjectRole("Owner"), async (q, s, n) => {
   try {
-    if (!["Admin", "Member"].includes(q.body.role)) return s.status(400).json({ message: "Role must be Admin or Member" });
+    if (!["Admin", "Developer", "Tester"].includes(q.body.role)) {
+      return s.status(400).json({ message: "Role must be Admin, Developer or Tester" });
+    }
+    if (!mongoose.isValidObjectId(q.params.memberId)) return s.status(400).json({ message: "Invalid member ID" });
     const member = await ProjectMember.findOne({ _id: q.params.memberId, project: q.params.id });
     if (!member) return s.status(404).json({ message: "Project member not found" });
     if (String(member.user) === String(q.user._id)) return s.status(400).json({ message: "Owner cannot change their own membership" });
@@ -78,6 +87,7 @@ r.patch("/:id/members/:memberId", requireProjectAccess(), requireProjectRole("Ow
 
 r.delete("/:id/members/:memberId", requireProjectAccess(), requireProjectRole("Owner", "Admin"), async (q, s, n) => {
   try {
+    if (!mongoose.isValidObjectId(q.params.memberId)) return s.status(400).json({ message: "Invalid member ID" });
     const member = await ProjectMember.findOne({ _id: q.params.memberId, project: q.params.id });
     if (!member) return s.status(404).json({ message: "Project member not found" });
     if (String(member.user) === String(q.user._id) || member.role === "Owner") {
@@ -91,13 +101,10 @@ r.delete("/:id/members/:memberId", requireProjectAccess(), requireProjectRole("O
   } catch (e) { n(e); }
 });
 
-r.delete("/:id", requireProjectAccess(), requireProjectRole("Owner", "Admin"), async (q, s, n) => {
+r.delete("/:id", requireProjectAccess(), requireProjectRole("Owner"), async (q, s, n) => {
   try {
     const project = await Project.findById(q.params.id);
     if (!project) return s.status(404).json({ message: "Project not found" });
-    if (q.projectRole !== "Owner" && String(project.owner) !== String(q.user._id)) {
-      return s.status(403).json({ message: "Only the project owner can delete this project" });
-    }
     if (await Task.exists({ project: project._id })) return s.status(400).json({ message: "Delete project tasks first" });
     await ProjectMember.deleteMany({ project: project._id });
     await project.deleteOne();
