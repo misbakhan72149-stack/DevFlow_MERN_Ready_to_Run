@@ -46,7 +46,7 @@ r.post("/",async(q,s,n)=>{
   }catch(e){n(e);}
 });
 r.get("/:id",async(q,s,n)=>{
-  try{const{task,role,invalid}=await taskForMember(q.params.id,q.user._id);if(invalid)return s.status(400).json({message:"Invalid task ID"});if(!task)return s.status(404).json({message:"Task not found"});if(!role)return s.status(403).json({message:"You are not a member of this project"});const populated=await pop(Task.findById(task._id));const comments=await Comment.find({task:task._id}).populate("author","name").sort({createdAt:1});s.json({task:pop(Task.findById(task._id)),comments});}
+  try{const{task,role,invalid}=await taskForMember(q.params.id,q.user._id);if(invalid)return s.status(400).json({message:"Invalid task ID"});if(!task)return s.status(404).json({message:"Task not found"});if(!role)return s.status(403).json({message:"You are not a member of this project"});const populated=await pop(Task.findById(task._id));const comments=await Comment.find({task:task._id}).populate("author","name").sort({createdAt:1});s.json({task:populated,comments});}
   catch(e){n(e);}
 });
 r.put("/:id",async(q,s,n)=>{
