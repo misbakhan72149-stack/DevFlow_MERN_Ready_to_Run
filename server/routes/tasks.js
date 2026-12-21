@@ -43,6 +43,7 @@ r.post("/", async (q, s, n) => {
     if (!mongoose.isValidObjectId(b.project) || !await Project.exists({ _id: b.project })) return s.status(404).json({ message: "Project not found" });
     const role = await getProjectRole(b.project, q.user._id);
     if (!role) return s.status(403).json({ message: "You are not a member of this project" });
+    if (!["Owner", "Admin"].includes(role)) return s.status(403).json({ message: "Only project owners and admins can create tasks" });
     if (b.assignee) {
       const isMember = await ProjectMember.exists({ project: b.project, user: b.assignee });
       const project = await Project.findById(b.project).select("owner");
