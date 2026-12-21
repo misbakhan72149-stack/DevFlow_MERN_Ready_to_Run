@@ -4,6 +4,7 @@ import TestCase from "../models/TestCase.js";
 import TestRun from "../models/TestRun.js";
 import Bug from "../models/Bug.js";
 import Project from "../models/Project.js";
+import ProjectMember from "../models/ProjectMember.js";
 import { protect, getProjectRole } from "../middleware/auth.js";
 
 const r = Router();
@@ -148,7 +149,7 @@ r.patch("/bugs/:bugId", async (q, s, n) => {
       bug.status = q.body.status;
     }
     if (q.body.assignedTo !== undefined) {
-      if (q.body.assignedTo && !await (await import("../models/ProjectMember.js")).default.exists({ project: bug.project, user: q.body.assignedTo })) {
+      if (q.body.assignedTo && !await ProjectMember.exists({ project: bug.project, user: q.body.assignedTo })) {
         const project = await Project.findById(bug.project).select("owner");
         if (!project || String(project.owner) !== String(q.body.assignedTo)) return s.status(400).json({ message: "Assignee must be a project member" });
       }
