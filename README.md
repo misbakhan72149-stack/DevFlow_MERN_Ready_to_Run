@@ -9,7 +9,10 @@ DevFlow is a full-stack project management application built using the MERN stac
 - Password hashing using bcrypt.
 - Create, update and delete projects.
 - Create, update and delete tasks.
-- Assign tasks to users.
+- Assign tasks to project members.
+- Team-based project collaboration with Owner, Admin and Member roles.
+- Add and remove project members by registered email.
+- Role-based access control for projects, tasks and comments.
 - Set task priorities and due dates.
 - Update task statuses.
 - Filter tasks by status.
@@ -121,7 +124,7 @@ Health check:
 
 `http://localhost:5000/api/health`
 
-### Step 3: Frontend Setup
+Run backend authorization unit tests (from the `server` directory):\n\n```bash\nnpm test\n```\n\n### Step 3: Frontend Setup
 
 Open another terminal in the project folder:
 
