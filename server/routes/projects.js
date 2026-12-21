@@ -1,0 +1,4 @@
+import{Router}from"express";import Project from"../models/Project.js";import Task from"../models/Task.js";import{protect}from"../middleware/auth.js";const r=Router();r.use(protect);
+r.get("/",async(_q,s,n)=>{try{s.json(await Project.find().populate("owner","name").sort({createdAt:-1}))}catch(e){n(e)}});
+r.post("/",async(q,s,n)=>{try{if(!q.body.name?.trim())return s.status(400).json({message:"Project name required"});const p=await Project.create({name:q.body.name.trim(),description:q.body.description||"",owner:q.user._id});s.status(201).json(await p.populate("owner","name"))}catch(e){n(e)}});
+r.delete("/:id",async(q,s,n)=>{try{const p=await Project.findById(q.params.id);if(!p)return s.status(404).json({message:"Project not found"});if(await Task.exists({project:p._id}))return s.status(400).json({message:"Delete project tasks first"});await p.deleteOne();s.json({message:"Project deleted"})}catch(e){n(e)}});export default r;

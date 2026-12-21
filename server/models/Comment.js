@@ -1,0 +1,1 @@
+import mongoose from "mongoose";export default mongoose.model("Comment",new mongoose.Schema({task:{type:mongoose.Schema.Types.ObjectId,ref:"Task",required:true},author:{type:mongoose.Schema.Types.ObjectId,ref:"User",required:true},message:{type:String,required:true,trim:true}},{timestamps:true}));
