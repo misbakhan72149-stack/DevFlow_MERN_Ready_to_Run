@@ -50,6 +50,10 @@ r.post("/:id/members", requireProjectAccess(), requireProjectRole("Owner", "Admi
     if (!["Admin", "Member"].includes(role)) return s.status(400).json({ message: "Only Admin or Member can be assigned" });
     const user = await User.findOne({ email: email.toLowerCase().trim() }).select("-password");
     if (!user) return s.status(404).json({ message: "No registered user found with this email" });
+    const project = await Project.findById(q.params.id).select("owner");
+    if (String(project.owner) === String(user._id)) {
+      return s.status(409).json({ message: "The project owner is already a member" });
+    }
     const existing = await ProjectMember.findOne({ project: q.params.id, user: user._id });
     if (existing) return s.status(409).json({ message: "User is already a project member" });
     const member = await ProjectMember.create({ project: q.params.id, user: user._id, role, addedBy: q.user._id });
