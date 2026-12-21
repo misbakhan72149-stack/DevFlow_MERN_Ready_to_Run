@@ -199,17 +199,28 @@ Main functionality includes:
 - Status updates
 - Comments
 
-## Future Improvements
+## Current Team Permission Rules
 
-- Role-based access control.
-- Improved project authorization.
-- Automated testing.
-- Enhanced security.
-- Deployment to cloud hosting.
+| Action | Owner | Admin | Member |
+|---|---|---|---|
+| View project and tasks | Yes | Yes | Yes |
+| Add or remove regular members | Yes | Yes | No |
+| Change member roles | Yes | No | No |
+| Create or delete tasks | Yes | Yes | No |
+| Edit task details and assignments | Yes | Yes | No |
+| Update task status | Yes | Yes | Yes |
+| Add task comments | Yes | Yes | Yes |
+| Delete project | Owner only | No | No |
+
+Existing projects continue to recognize their original owner through the `Project.owner` field. No manual migration is required for existing project records. Newly created projects also receive an Owner membership record.
+
+## Testing
+
+Run the backend role authorization unit tests from the `server` directory with `npm test`. Also run the application locally and verify project creation, member management, task permissions and existing login flows before deployment.
 
 ## Security Notes
 
-This project is an educational starter application. Authorization is simplified, JWT tokens are stored in localStorage, and automated tests and complete role-based project permissions are not included.
+This project is an educational application. JWT tokens are stored in localStorage. Use a strong private JWT secret and HTTPS in production; review security and run full integration tests before deployment.
 
 Do not upload `.env` files, passwords, database credentials or JWT secrets to GitHub.
 
