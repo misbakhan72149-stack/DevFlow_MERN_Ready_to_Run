@@ -29,7 +29,7 @@ r.get("/", async (q, s, n) => {
         ? (q.user.role === "Manager" || String(project.owner?._id) === String(q.user._id))
         : project.status === "Rejected"
           ? String(project.owner?._id) === String(q.user._id)
-          : project.status === "Approved"
+          : (project.status || "Approved") === "Approved"
     );
     s.json(filtered);
   } catch (e) { n(e); }
