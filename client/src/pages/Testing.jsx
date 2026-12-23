@@ -26,6 +26,7 @@ export default function Testing() {
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
+    if (String(user?.role || "").toLowerCase() !== "tester") return;
     api.get("/projects")
       .then((response) => {
         const approvedProjects = response.data.filter((project) => !project.status || project.status === "Approved");
@@ -33,7 +34,7 @@ export default function Testing() {
         if (approvedProjects[0]) setProjectId(approvedProjects[0]._id);
       })
       .catch((err) => setError(err.response?.data?.message || "Could not load projects"));
-  }, []);
+  }, [user?.role]);
 
   async function load(id = projectId) {
     if (!id) return;
@@ -66,8 +67,8 @@ export default function Testing() {
   }
 
   useEffect(() => {
-    if (projectId) load(projectId);
-  }, [projectId]);
+    if (String(user?.role || "").toLowerCase() === "tester" && projectId) load(projectId);
+  }, [projectId, user?.role]);
 
   async function createCase(event) {
     event.preventDefault();
