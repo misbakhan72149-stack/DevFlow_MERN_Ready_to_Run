@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Navigate } from "react-router-dom";
 import api from "../api";
 import { useAuth } from "../context/AuthContext";
 
@@ -142,6 +143,8 @@ export default function Testing() {
     });
     return map;
   }, [runs]);
+
+  if (String(user?.role || "").toLowerCase() !== "tester") return <Navigate to="/" replace />;
 
   return <>
     <div className="heading"><div><small>QUALITY ASSURANCE</small><h1>Testing Center</h1><p>Create test cases, execute real test runs and track Pass / Fail results.</p></div></div>
