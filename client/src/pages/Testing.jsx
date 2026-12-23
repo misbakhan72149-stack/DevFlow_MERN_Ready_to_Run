@@ -27,8 +27,9 @@ export default function Testing() {
   useEffect(() => {
     api.get("/projects")
       .then((response) => {
-        setProjects(response.data);
-        if (response.data[0]) setProjectId(response.data[0]._id);
+        const approvedProjects = response.data.filter((project) => !project.status || project.status === "Approved");
+        setProjects(approvedProjects);
+        if (approvedProjects[0]) setProjectId(approvedProjects[0]._id);
       })
       .catch((err) => setError(err.response?.data?.message || "Could not load projects"));
   }, []);
