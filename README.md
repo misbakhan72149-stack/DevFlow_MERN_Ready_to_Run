@@ -4,7 +4,7 @@
 
 DevFlow is a full-stack project management and quality assurance platform built with the MERN stack. It helps teams organize projects, manage tasks, collaborate through project memberships, track development progress, and perform software testing from one application.
 
-Project-level access supports **Owner, Admin, Developer, and Tester** roles. The Testing Center supports test-case management, test execution history, and bug reporting and triage.
+DevFlow includes a project-submission and approval workflow: Developers can submit projects for Manager review, Managers can approve or reject submissions, and approved projects can be assigned to Developer and Tester accounts. Only approved projects are available for task work and testing. Manager-created projects are approved immediately. The Testing Center supports test-case management, a guided Pass/Fail/Blocked execution form, per-test latest results, execution history, and bug reporting and triage. Dashboards show role-specific project, development, and QA information.
 
 ## Features
 
@@ -13,8 +13,16 @@ Project-level access supports **Owner, Admin, Developer, and Tester** roles. The
 - JWT-based authentication and protected API routes.
 - Password hashing with bcrypt.
 
+### Project approval and team assignment
+- Developers submit new projects with a Pending Approval status.
+- Managers see a centralized approval queue and can approve or reject submissions with an optional reason.
+- Approved projects become available for team assignment and work.
+- Managers can assign registered Developer and Tester accounts by email.
+- Pending and rejected projects are kept out of active task and testing workflows.
+- Manager-created projects are approved immediately.
+
 ### Project and task management
-- Create and manage projects.
+- Create and manage approved projects.
 - Create, update, assign, and track tasks.
 - Set task priorities and due dates.
 - Update task status and add task comments.
@@ -24,17 +32,18 @@ Project-level access supports **Owner, Admin, Developer, and Tester** roles. The
 
 | Role | Main responsibilities |
 |---|---|
-| Owner | Full control of the project, including project and membership administration. |
-| Admin | Manage team members and project tasks within the permissions enforced by the backend. |
-| Developer | Work on project tasks, update progress, and participate in bug triage. |
-| Tester | Create and maintain test cases, execute tests, and report defects. |
+| Manager (account role) | Review submitted projects, approve or reject them, and assign Developers and Testers to approved projects. |
+| Admin (project role) | Manage team members and project tasks within the permissions enforced by the backend. |
+| Developer | Submit projects for approval, work on approved project tasks, update progress, and participate in bug triage. |
+| Tester | Work on assigned approved projects, create and maintain test cases, execute tests, and report defects. |
+| Owner (legacy project role) | Retained for compatibility with older projects and owner-level permissions. |
 
-The backend checks project membership and permissions before allowing protected project operations. Existing project owners are still recognized through the `Project.owner` field, and legacy `Member` membership records remain supported.
+The backend checks account role, project membership, approval status, and permissions before allowing protected project operations. Pending or rejected projects cannot be used for tasks or testing. Existing projects without an approval status are treated as approved for backward compatibility, and legacy owner and `Member` records remain supported.
 
 ### Testing Center
 - Create and edit test cases with descriptions, preconditions, steps, expected results, and priority.
-- Record test executions as **Pass, Fail, Blocked, or Not Run**.
-- Keep a history of test executions.
+- Execute test cases using a guided form and record **Pass, Fail, or Blocked** outcomes, actual results, and notes.
+- Show the latest result beside each test case and keep a history with the tester and execution time.
 - Report bugs with reproduction details, severity, and optional related test cases.
 - Track bug status: Open, In Progress, Fixed, Closed, or Reopened.
 - View testing summary counts, including test cases, executions, failed runs, and open bugs.
@@ -191,11 +200,11 @@ A GitHub Actions workflow runs the backend tests and frontend production build o
 1. Register an account or log in.
 2. Create a project.
 3. Add registered users to the project and assign appropriate roles.
-4. Create tasks, assign work, and update task progress.
-5. Use task comments to collaborate.
-6. Open the Testing Center for a project.
-7. Create test cases and record test execution results.
-8. Report bugs and update their status according to project permissions.
+4. A Manager reviews the Developer's submission and approves or rejects it.
+5. After approval, the Manager opens Manage team and assigns registered Developer and Tester accounts by email. The submitting Developer is already a project member.
+6. Developers create and update tasks, assign work, and use task comments to collaborate.
+7. Testers open the assigned project in the Testing Center, create test cases, and record Pass, Fail, or Blocked results.
+8. Report bugs and let Developers/Managers triage them according to project permissions.
 
 ## Screenshots
 

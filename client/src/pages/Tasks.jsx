@@ -12,9 +12,10 @@ export default function Tasks() {
   async function load() {
     try {
       const [taskRes, projectRes] = await Promise.all([api.get("/tasks", { params: { search, status } }), api.get("/projects")]);
-      setRows(taskRes.data); setProjects(projectRes.data);
+      const approvedProjects = projectRes.data.filter((project) => !project.status || project.status === "Approved");
+      setRows(taskRes.data); setProjects(approvedProjects);
       const roles = {};
-      await Promise.all(projectRes.data.map(async p => {
+      await Promise.all(approvedProjects.map(async p => {
         try {
           const list = (await api.get(`/projects/${p._id}/members`)).data;
           roles[p._id] = list.find(m => String(m.user?._id) === String(user?.id || user?._id))?.role
@@ -22,7 +23,7 @@ export default function Tasks() {
         } catch { roles[p._id] = "Member"; }
       }));
       setMyRoles(roles);
-      if (!form.project && projectRes.data[0]) setForm(x => ({ ...x, project: projectRes.data[0]._id }));
+      if ((!form.project || !approvedProjects.some((project) => project._id === form.project)) && approvedProjects[0]) setForm(x => ({ ...x, project: approvedProjects[0]._id }));
     } catch (e) { setError(e.response?.data?.message || "Load failed"); }
   }
   useEffect(() => { const timer = setTimeout(load, 120); return () => clearTimeout(timer); }, [search, status]);
