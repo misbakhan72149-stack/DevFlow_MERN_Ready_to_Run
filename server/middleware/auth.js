@@ -23,7 +23,7 @@ export async function protect(req, res, next) {
 export async function getProjectRole(projectId, userId) {
   if (!mongoose.isValidObjectId(projectId) || !mongoose.isValidObjectId(userId)) return null;
   const project = await Project.findById(projectId).select("owner");
-  if (!project) return null;
+  if (!project || (project.status && project.status !== "Approved")) return null;
   const membership = await ProjectMember.findOne({ project: projectId, user: userId }).select("role");
   if (membership?.role) return membership.role;
   if (String(project.owner) === String(userId)) return "Owner";
