@@ -15,8 +15,14 @@ r.get("/stats", async (q, s, n) => {
     const memberships = await ProjectMember.find({ user: q.user._id }).select("project");
     const projectIds = memberships.map((m) => m.project);
     const projects = await Project.find({
-      status: "Approved",
-      $or: [{ owner: q.user._id }, { _id: { $in: projectIds } }]
+      $or: [
+        { owner: q.user._id },
+        { _id: { $in: projectIds } }
+      ],
+      $or: [
+        { status: "Approved" },
+        { status: { $exists: false } }
+      ]
     }).select("_id");
     const projectFilter = { project: { $in: projects.map((p) => p._id) } };
     const [total, toDo, inProgress, review, done, recent] = await Promise.all([
@@ -52,7 +58,7 @@ r.get("/overview", async (q, s, n) => {
         ? (membershipByProject.get(String(project._id)) || (q.user.role === "Manager" ? "Admin" : "Developer"))
         : (membershipByProject.get(String(project._id)) || "Member")
     }));
-    const activeProjects = projects.filter((project) => project.status === "Approved");
+    const activeProjects = projects.filter((project) => (project.status || "Approved") === "Approved");
     const projectFilter = { project: { $in: activeProjects.map((project) => project._id) } };
 
     const [
