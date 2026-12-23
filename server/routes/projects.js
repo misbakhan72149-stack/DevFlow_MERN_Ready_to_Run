@@ -27,7 +27,9 @@ r.get("/", async (q, s, n) => {
     const filtered = projects.filter((project) =>
       project.status === "Pending Approval"
         ? (q.user.role === "Manager" || String(project.owner?._id) === String(q.user._id))
-        : project.status !== "Rejected"
+        : project.status === "Rejected"
+          ? String(project.owner?._id) === String(q.user._id)
+          : project.status === "Approved"
     );
     s.json(filtered);
   } catch (e) { n(e); }
