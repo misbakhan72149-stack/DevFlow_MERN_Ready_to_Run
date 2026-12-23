@@ -17,9 +17,9 @@ export default function Dashboard() {
   }, []);
 
   const roles = [...new Set((data?.projects || []).map((project) => project.role))];
-  const isManager = roles.some((role) => role === "Owner" || role === "Admin");
-  const isDeveloper = roles.some((role) => role === "Developer" || role === "Member");
-  const isTester = roles.includes("Tester");
+  const isManager = user?.role === "Manager" || roles.some((role) => role === "Owner" || role === "Admin");
+  const isDeveloper = user?.role === "Developer" || roles.some((role) => role === "Developer" || role === "Member");
+  const isTester = user?.role === "Tester" || roles.includes("Tester");
 
   return <>
     <div className="heading">
@@ -82,6 +82,20 @@ export default function Dashboard() {
 
       {!isManager && !isDeveloper && !isTester && <section className="card">
         <h2>Project member workspace</h2><p className="muted">You have access to the projects listed below. Ask the project owner to confirm your project role if you need additional permissions.</p>
+      </section>}
+
+      {(data.pendingProjects?.length > 0) && <section className="card role-dashboard">
+        <div className="section-heading"><div><h2>Projects awaiting approval</h2><p className="muted">These projects are locked until a Manager reviews them.</p></div><Link to="/projects">Open approval queue →</Link></div>
+        {data.pendingProjects.map((project) => <div className="row" key={project._id}>
+          <span><b>{project.name}</b><small>{project.description || "No description"} · {project.role}</small></span><em>Pending Approval</em>
+        </div>)}
+      </section>}
+
+      {(data.rejectedProjects?.length > 0) && <section className="card">
+        <h2>Rejected project submissions</h2>
+        {data.rejectedProjects.map((project) => <div className="row" key={project._id}>
+          <span><b>{project.name}</b><small>{project.rejectionReason || "No rejection reason provided."}</small></span><em>Rejected</em>
+        </div>)}
       </section>}
 
       <section className="card">
