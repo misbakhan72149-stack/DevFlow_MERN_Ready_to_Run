@@ -18,15 +18,16 @@ export async function protect(req, res, next) {
   }
 }
 
-// Resolve the project-level role. The Project.owner field remains authoritative
-// for projects created before team membership was introduced.
+// Membership records take precedence so a creator can be a Developer rather than
+// automatically receiving Owner permissions. The fallback supports older projects.
 export async function getProjectRole(projectId, userId) {
   if (!mongoose.isValidObjectId(projectId) || !mongoose.isValidObjectId(userId)) return null;
   const project = await Project.findById(projectId).select("owner");
-  if (!project) return null;
-  if (String(project.owner) === String(userId)) return "Owner";
+  if (!project || (project.status && project.status !== "Approved")) return null;
   const membership = await ProjectMember.findOne({ project: projectId, user: userId }).select("role");
-  return membership?.role || null;
+  if (membership?.role) return membership.role;
+  if (String(project.owner) === String(userId)) return "Owner";
+  return null;
 }
 
 export function requireProjectAccess(paramName = "id") {
@@ -35,6 +36,11 @@ export function requireProjectAccess(paramName = "id") {
       const projectId = req.params[paramName];
       if (!mongoose.isValidObjectId(projectId)) {
         return res.status(400).json({ message: "Invalid project ID" });
+      }
+      const project = await Project.findById(projectId).select("owner status");
+      if (!project) return res.status(404).json({ message: "Project not found" });
+      if (project.status && project.status !== "Approved") {
+        return res.status(403).json({ message: "This project is not approved yet. Project work is locked until manager approval." });
       }
       const role = await getProjectRole(projectId, req.user._id);
       if (!role) return res.status(403).json({ message: "You are not a member of this project" });
