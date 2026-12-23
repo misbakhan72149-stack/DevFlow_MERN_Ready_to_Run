@@ -4,7 +4,7 @@
 
 DevFlow is a full-stack project management and quality assurance platform built with the MERN stack. It helps teams organize projects, manage tasks, collaborate through project memberships, track development progress, and perform software testing from one application.
 
-Project-level access supports **Owner, Admin, Developer, and Tester** roles. The Testing Center supports test-case management, test execution history, and bug reporting and triage.
+Project-level access supports **Owner, Admin, Developer, and Tester** roles. The Testing Center supports test-case management, a guided Pass/Fail/Blocked execution form, per-test latest results, execution history, and bug reporting and triage. Dashboards show different views for project Owners/Admins, Developers, and Testers.
 
 ## Features
 
@@ -33,8 +33,8 @@ The backend checks project membership and permissions before allowing protected 
 
 ### Testing Center
 - Create and edit test cases with descriptions, preconditions, steps, expected results, and priority.
-- Record test executions as **Pass, Fail, Blocked, or Not Run**.
-- Keep a history of test executions.
+- Execute test cases using a guided form and record **Pass, Fail, or Blocked** outcomes, actual results, and notes.
+- Show the latest result beside each test case and keep a history with the tester and execution time.
 - Report bugs with reproduction details, severity, and optional related test cases.
 - Track bug status: Open, In Progress, Fixed, Closed, or Reopened.
 - View testing summary counts, including test cases, executions, failed runs, and open bugs.
