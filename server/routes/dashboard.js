@@ -15,13 +15,9 @@ r.get("/stats", async (q, s, n) => {
     const memberships = await ProjectMember.find({ user: q.user._id }).select("project");
     const projectIds = memberships.map((m) => m.project);
     const projects = await Project.find({
-      $or: [
-        { owner: q.user._id },
-        { _id: { $in: projectIds } }
-      ],
-      $or: [
-        { status: "Approved" },
-        { status: { $exists: false } }
+      $and: [
+        { $or: [{ owner: q.user._id }, { _id: { $in: projectIds } }] },
+        { $or: [{ status: "Approved" }, { status: { $exists: false } }] }
       ]
     }).select("_id");
     const projectFilter = { project: { $in: projects.map((p) => p._id) } };
