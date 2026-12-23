@@ -37,25 +37,34 @@ export default function Dashboard() {
       </div>
 
       {isManager && <section className="card role-dashboard">
-        <div className="section-heading"><div><h2>Owner / Admin workspace</h2><p className="muted">Project and team overview for projects you manage.</p></div><Link to="/projects">Manage team →</Link></div>
+        <div className="section-heading"><div><h2>Owner / Admin workspace</h2><p className="muted">Project, team and quality overview for projects you manage.</p></div><Link to="/projects">Manage team →</Link></div>
         <div className="role-counts">
           {["Owner", "Admin", "Developer", "Tester"].map((role) => <div key={role}><small>{role} projects</small><strong>{data.roleCounts[role] || 0}</strong></div>)}
+          <div><small>Failed test runs</small><strong className="result-fail">{data.testing.failed}</strong></div>
+          <div><small>Open bugs</small><strong>{data.bugs.open}</strong></div>
         </div>
-        <p className="muted">You can manage project membership and monitor work across your managed projects.</p>
+        <p className="muted">Monitor development progress, failed test runs and unresolved defects.</p>
       </section>}
 
       {isDeveloper && <section className="card role-dashboard">
-        <div className="section-heading"><div><h2>Developer workspace</h2><p className="muted">Tasks assigned to you and defects that need attention.</p></div><Link to="/tasks">Open my tasks →</Link></div>
+        <div className="section-heading"><div><h2>Developer workspace</h2><p className="muted">Your assigned work and defects that need fixing.</p></div><Link to="/tasks">Open my tasks →</Link></div>
         <h3 className="subheading">My assigned tasks</h3>
         {!data.myTasks.length && <p className="muted">No tasks are assigned to you yet.</p>}
         {data.myTasks.map((task) => <div className="row" key={task._id}>
           <span><b>{task.title}</b><small>{task.project?.name || "Project"} · {task.status}</small></span><em>{task.priority}</em>
         </div>)}
-        <h3 className="subheading">My bug reports / assigned bugs</h3>
-        {!data.bugs.mine.length && <p className="muted">No bugs assigned or reported by you.</p>}
-        {data.bugs.mine.map((bug) => <div className="row" key={bug._id}>
-          <span><b>{bug.title}</b><small>{bug.project?.name || "Project"} · {bug.severity}</small></span><em>{bug.status}</em>
+        <h3 className="subheading">Failed test runs to investigate</h3>
+        {!data.failedRuns.length && <p className="muted">No failed test runs recorded.</p>}
+        {data.failedRuns.map((run) => <div className="row" key={run._id}>
+          <span><b>{run.testCase?.title || "Test case"}</b><small>{run.project?.name || "Project"} · Tested by {run.executedBy?.name || "Tester"} · {new Date(run.createdAt).toLocaleString()}</small><small>{run.actualResult || "No actual result details provided."}</small></span><b className="result-fail">Fail</b>
         </div>)}
+        <h3 className="subheading">Open bugs</h3>
+        {!data.bugs.openList.length && <p className="muted">No open bugs.</p>}
+        {data.bugs.openList.map((bug) => <div className="row" key={bug._id}>
+          <span><b>{bug.title}</b><small>{bug.project?.name || "Project"} · {bug.severity} · {bug.testCase?.title || "Unlinked test"}</small></span><em>{bug.status}</em>
+        </div>)}
+        <p className="muted">Use the Testing Center to review bug details and update defect status.</p>
+        <Link to="/testing">Open Testing Center →</Link>
       </section>}
 
       {isTester && <section className="card role-dashboard">
@@ -68,7 +77,7 @@ export default function Dashboard() {
           <div><small>Blocked</small><strong>{data.testing.blocked}</strong></div>
           <div><small>Open bugs</small><strong>{data.bugs.open}</strong></div>
         </div>
-        <p className="muted">Open Testing Center, choose a project where your role is Tester, then execute each test case and save its Pass / Fail / Blocked result.</p>
+        <p className="muted">Choose a project where your role is Tester, run each test case and save its Pass / Fail / Blocked result. Your results are stored in execution history.</p>
       </section>}
 
       {!isManager && !isDeveloper && !isTester && <section className="card">
